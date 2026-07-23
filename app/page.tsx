@@ -106,28 +106,28 @@ const experiences = [
 
 const cases = [
   {
-    glyph: "RAG · GEMINI\nVERTEX AI",
+    glyph: "VERTEX AI\nSALES",
     num: "CS / 001",
-    title: ["TheGoodSales", "Platform"],
-    desc: "A working tool for sales executives — feed it your leads, get back the signal: who they are, what they care about, what to send next. Built on Vertex AI for reasoning, Firestore for state, deployed on Cloud Run. The kind of internal tool I'd want as an operator.",
+    title: ["Collinear Sales", "Platform"],
+    desc: "An AI-powered tool for sales automation and lead research with intelligent recommendations — feed it your leads, get back who they are, what they care about, and what to send next. Built on Vertex AI, deployed on Google Cloud Run with Firestore for state and Next.js on top.",
     stack: ["Vertex AI", "Cloud Run", "Next.js", "Firestore"],
-    status: "",
+    status: "May 2026 → Now",
   },
   {
-    glyph: "SEPOLIA\nSOLIDITY",
+    glyph: "REGISTRATION\nPAYMENTS",
     num: "CS / 002",
-    title: ["Decentralized", "Voting"],
-    desc: "A voting platform with verifiability baked in — Metamask for identity, Sepolia TestNet for the ledger. Ganache and Truffle locally; Next.js on top. A study in what real trustless systems take to build, end to end.",
-    stack: ["Solidity", "Sepolia", "Ganache", "Truffle", "Next.js"],
-    status: "Shipped 2025",
+    title: ["NUST Olympiad", "Platform"],
+    desc: "An interactive registration platform with 3,000+ active registrations and integrated payments. Implemented caching for performance optimization, AI-powered passport photo validation, and automated invoice generation.",
+    stack: ["Next.js", "Payments", "Caching", "AI Validation"],
+    status: "Dec 2025 → Feb 2026",
   },
   {
-    glyph: "WORKFLOWS\nGENERATIVE",
+    glyph: "FOOD\nDELIVERY",
     num: "CS / 003",
-    title: ["NeuroFlow", "AI"],
-    desc: "A workflow generator. Describe what you're trying to do; it draws the workflow back, grounded in your existing context. Vue 3 on the frontend, Flask underneath, Postgres for memory. The earliest piece of agentic tooling I'd built.",
-    stack: ["Vue 3", "Flask", "PostgreSQL"],
-    status: "Shipped 2024",
+    title: ["Meal", "Wheel"],
+    desc: "A food delivery platform serving the H-12 and H-13 areas. Processed 20+ orders daily and generated 150,000+ PKR in monthly revenue.",
+    stack: ["Next.js", "Delivery", "Payments"],
+    status: "Oct 2025 → Nov 2025",
   },
 ];
 

@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { ContactNetwork } from "@/components/ui/network";
 import { WorkCarousel } from "@/components/ui/carousel";
-import { SITE_ROLE } from "@/lib/site";
+import { ContributionGraph } from "@/components/ui/contributions";
+import { getContributions } from "@/lib/github";
+import { PROFILES, SITE_ROLE } from "@/lib/site";
 
 const skillRows = [
   [
@@ -43,18 +45,20 @@ const skillRows = [
 const experiences = [
   {
     period: "SEP 2026 → NOW",
-    locale: "CODEDEVZA AI",
+    locale: "WASTIFY AI",
     country: "→ CODEDEVZA.COM",
     role: "Software Engineer",
     company: "Codedevza AI",
-    field: "AI · SaaS",
+    field: "Waste management · SaaS",
     bullets: [
-      "Building and shipping AI-powered SaaS products end to end.",
+      "Reworked the UI of Wastify AI, a waste-management platform.",
+      "Shipped new features: analytics, in-app support and user manuals.",
+      "Made the system faster through database query optimization.",
     ],
-    stack: [] as string[],
+    stack: ["React", "TypeScript", "Express", "TypeORM", "SQL"],
   },
   {
-    period: "MAR 2026 → NOW",
+    period: "MAR → AUG 2026",
     locale: "REMOTE",
     country: "→ IRELAND",
     role: "Software & DevOps Engineer",
@@ -132,7 +136,9 @@ const eyebrowClass =
 const sectionTitleClass =
   "section-title reveal mb-[60px] [font-family:var(--display)] text-[clamp(40px,6.4vw,84px)] font-medium leading-none tracking-[-0.04em]";
 
-export default function Home() {
+export default async function Home() {
+  const contributions = await getContributions();
+
   return (
     <>
       <section
@@ -161,9 +167,9 @@ export default function Home() {
         <p className="hero-sub mx-auto mb-10 max-w-[900px] text-[clamp(15px,1.35vw,18px)] leading-[1.5] text-[var(--muted)] [&_strong]:font-medium [&_strong]:text-[var(--text)]">
           Software & AI engineer working across <strong>cloud infrastructure</strong>,{" "}
           <strong>intelligent agents</strong>, and{" "}
-          <strong>full-stack platforms</strong>. Currently shipping production
-          Kubernetes for a banking platform, and exploring how language models
-          change the shape of software.
+          <strong>full-stack platforms</strong>. Currently building Wastify AI at
+          Codedevza AI, and exploring how language models change the shape of
+          software.
         </p>
 
         <div className="hero-actions flex flex-wrap justify-center gap-4">
@@ -205,7 +211,7 @@ export default function Home() {
               </div>
               <div className="terminal-line">
                 <span className="terminal-prompt">&gt;</span>
-                <span data-line="Software & DevOps Engineer" />
+                <span data-line="Software Engineer @ Codedevza AI" />
               </div>
               <div className="terminal-line">
                 <span className="terminal-prompt">&gt;</span>
@@ -213,7 +219,7 @@ export default function Home() {
               </div>
               <div className="terminal-line">
                 <span className="terminal-prompt">&gt;</span>
-                <span data-line="keeping banking workloads running across Azure Kubernetes" />
+                <span data-line="shipping Wastify AI: UI, analytics, support, speed" />
               </div>
               <div className="terminal-line">
                 <span className="terminal-prompt">&gt;</span>
@@ -227,11 +233,11 @@ export default function Home() {
           </div>
           <div className="about-side flex flex-col gap-7 pt-5">
             <p className="reveal delay-1 text-base leading-[1.7] text-[var(--muted)] [&_strong]:font-medium [&_strong]:text-[var(--text)]">
-              Currently a <strong>Software & DevOps Engineer</strong> at Data
-              Pulse Technologies in Ireland, where I keep banking workloads
-              running across Azure Kubernetes. Previously built voice-AI for a
-              hiring platform in Dubai and full-stack tooling for a
-              NASDAQ-focused fintech in Karachi.
+              Currently a <strong>Software Engineer</strong> at Codedevza AI,
+              building Wastify AI. Before that I ran production Azure Kubernetes
+              for a banking platform at Data Pulse Technologies in Ireland, built
+              voice AI for a hiring platform in Dubai, and full-stack products
+              for Objectual Systems in Karachi.
             </p>
             <p className="reveal delay-2 text-base leading-[1.7] text-[var(--muted)] [&_strong]:font-medium [&_strong]:text-[var(--text)]">
               Studying CS at <strong>NUST Islamabad</strong>, graduating 2027. I
@@ -374,14 +380,27 @@ export default function Home() {
         <div className="contrib-card reveal delay-1 overflow-hidden border border-[var(--line)] bg-[var(--ink-2)] p-8 max-[640px]:p-5">
           <div className="contrib-card-head mb-7 flex flex-wrap items-center justify-between gap-4">
             <div className="label [font-family:var(--mono)] text-[11px] uppercase tracking-[0.1em] text-[var(--muted)]">
-              <span className="accent-text text-[var(--accent)]">@TalalMajeed</span> · github.com
+              <a href={PROFILES.github} target="_blank" rel="noopener" className="accent-text text-[var(--accent)]" data-link>
+                @TalalMajeed
+              </a>{" "}
+              · github.com
             </div>
             <div className="label [font-family:var(--mono)] text-[11px] uppercase tracking-[0.1em] text-[var(--muted)]">
-              JAN 2025 → DEC 2025
+              {contributions?.total != null
+                ? `${contributions.total.toLocaleString("en-US")} contributions · last 12 months`
+                : "Last 12 months"}
             </div>
           </div>
           <div className="contrib-graph-wrap overflow-x-auto pb-2">
-            <div className="contrib-graph" id="contribGraph" />
+            <div className="contrib-graph" id="contribGraph">
+              {contributions ? (
+                <ContributionGraph days={contributions.days} />
+              ) : (
+                <a href={PROFILES.github} target="_blank" rel="noopener" className="text-sm text-[var(--muted)] underline" data-link>
+                  See my activity on GitHub ↗
+                </a>
+              )}
+            </div>
           </div>
           <div className="contrib-legend mt-[18px] flex items-center justify-end gap-2 [font-family:var(--mono)] text-[10px] tracking-[0.05em] text-[var(--muted)]">
             <span>Less</span>

@@ -5,7 +5,7 @@ export const SITE_NAME = "Talal Majeed";
 export const SITE_ROLE = "Software Engineer";
 export const SITE_TITLE = `${SITE_NAME} — ${SITE_ROLE}`;
 export const SITE_DESCRIPTION =
-  "Software & AI engineer working across cloud infrastructure, intelligent agents, and full-stack platforms. Currently shipping production Kubernetes for a banking platform.";
+  "Software & AI engineer working across cloud infrastructure, intelligent agents, and full-stack platforms. Currently a Software Engineer at Codedevza AI, building Wastify AI.";
 export const EMAIL = "m.talal.majeed@gmail.com";
 export const RESUME_PATH = "/Talal%20Majeed%20-%20Resume.pdf";
 
@@ -70,11 +70,6 @@ export function structuredData() {
             "@type": "Organization",
             name: "Codedevza AI",
             url: "https://codedevza.com/",
-          },
-          {
-            "@type": "Organization",
-            name: "Data Pulse Technologies",
-            address: { "@type": "PostalAddress", addressCountry: "IE" },
           },
         ],
         alumniOf: {

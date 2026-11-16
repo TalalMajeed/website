@@ -327,7 +327,7 @@ export function Footer() {
           <div className="footer-meta flex flex-wrap gap-6">
             <span>33.7°N · 73.1°E</span>
             <span>Built in Islamabad</span>
-            <span>v.2026.06</span>
+            <span>v.2026.11</span>
           </div>
         </div>
       </footer>

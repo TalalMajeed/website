@@ -1,0 +1,42 @@
+import { EMAIL, PROFILES, RESUME_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+
+// llms.txt: a plain summary that AI answer engines can quote without parsing the page.
+export const dynamic = "force-static";
+
+const body = `# ${SITE_NAME}
+
+> ${SITE_DESCRIPTION}
+
+Talal Majeed is a software engineer from Pakistan working in DevOps, cloud infrastructure and applied AI, and a Computer Science student at NUST Islamabad (class of 2027).
+
+## Experience
+
+- Software & DevOps Engineer, Data Pulse Technologies (Ireland, remote), March 2026 to present. Runs the production Azure Kubernetes cluster for banking software; cut PBT Gateway costs by 30%; built logging and monitoring with Grafana, Loki, Promtail and Prometheus; Jenkins CI/CD on Kubernetes.
+- AI & Backend Engineer, Qureos LLC (Dubai, remote), May to August 2025. Built IRIS, a voice AI assistant used by 200,000+ job seekers, with a custom speech-to-text, LLM and text-to-speech pipeline on LiveKit, Redis caching, Twilio phone calls and a RAG layer over hiring data.
+- Full Stack Engineer, Objectual Systems Ltd (Karachi, remote), July 2024 to March 2025. Web and mobile products including SpotIt, a merchandising app with barcode shelf scanning on Google Play.
+
+## Projects
+
+- NUST Olympiad Platform (Dec 2025 to Feb 2026): registration and payments for 3,000+ participants, AI passport-photo validation, automated invoices. https://olympiad.nust.edu.pk
+- Collinear Sales Platform (May 2026 onwards): AI sales automation and lead research on Vertex AI, Cloud Run, Next.js and Firestore.
+- MealWheel (Oct to Nov 2025): food delivery for H-12 and H-13 Islamabad, 20+ orders a day.
+
+## Skills
+
+Python, TypeScript, C/C++, Java, SQL; Kubernetes, Docker, Azure, AWS, Google Cloud, Jenkins, Terraform, GitHub Actions; FastAPI, Node.js, Next.js, React; PyTorch, Vertex AI, LangChain, LiveKit, Redis, PostgreSQL, MongoDB.
+
+## Links
+
+- Website: ${SITE_URL}
+- Resume (PDF): ${SITE_URL}${RESUME_PATH}
+- GitHub: ${PROFILES.github}
+- LinkedIn: ${PROFILES.linkedin}
+- Upwork: ${PROFILES.upwork}
+- Email: ${EMAIL}
+`;
+
+export function GET() {
+  return new Response(body, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

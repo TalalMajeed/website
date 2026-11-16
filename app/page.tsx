@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ContactNetwork } from "@/components/ui/network";
 import { WorkCarousel } from "@/components/ui/carousel";
+import { SITE_ROLE } from "@/lib/site";
 
 const skillRows = [
   [
@@ -158,7 +159,7 @@ export default function Home() {
           <span className="line leading-[0.82]">
             <span className="line-inner">
               <span className="quiet text-[0.46em] font-light leading-[0.95] text-[var(--muted)] max-[520px]:text-[0.58em]">
-                Software Developer
+                {SITE_ROLE}
               </span>
             </span>
           </span>

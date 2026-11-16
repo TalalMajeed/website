@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
+import { SITE_ROLE, SITE_TITLE } from "@/lib/site";
 
 // Route segment config
-export const alt = "Talal Majeed — Software Developer";
+export const alt = SITE_TITLE;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -57,7 +58,7 @@ export default function OpenGraph() {
               color: "#9a958c",
             }}
           >
-            Software Developer
+            {SITE_ROLE}
           </div>
         </div>
 

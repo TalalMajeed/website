@@ -45,8 +45,8 @@ const skillRows = [
 const experiences = [
   {
     period: "SEP 2026 → NOW",
-    locale: "WASTIFY AI",
-    country: "→ CODEDEVZA.COM",
+    locale: "REMOTE · PART-TIME",
+    country: "→ UNITED KINGDOM",
     role: "Software Engineer",
     company: "Codedevza AI",
     field: "Waste management · SaaS",
@@ -59,7 +59,7 @@ const experiences = [
   },
   {
     period: "MAR → AUG 2026",
-    locale: "REMOTE",
+    locale: "REMOTE · CONTRACT",
     country: "→ IRELAND",
     role: "Software & DevOps Engineer",
     company: "Data Pulse Technologies",
@@ -74,7 +74,7 @@ const experiences = [
   },
   {
     period: "MAY → AUG 2025",
-    locale: "REMOTE",
+    locale: "REMOTE · FREELANCE",
     country: "→ DUBAI",
     role: "AI & Backend Engineer",
     company: "Qureos LLC",
@@ -89,7 +89,7 @@ const experiences = [
   },
   {
     period: "JUL 2024 → MAR 2025",
-    locale: "REMOTE",
+    locale: "REMOTE · FULL-TIME",
     country: "→ KARACHI",
     role: "Full Stack Engineer",
     company: "Objectual Systems Ltd",

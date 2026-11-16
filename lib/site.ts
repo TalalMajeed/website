@@ -70,6 +70,7 @@ export function structuredData() {
             "@type": "Organization",
             name: "Codedevza AI",
             url: "https://codedevza.com/",
+            address: { "@type": "PostalAddress", addressCountry: "GB" },
           },
         ],
         alumniOf: {

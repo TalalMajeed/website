@@ -42,7 +42,18 @@ const skillRows = [
 
 const experiences = [
   {
-    align: "left",
+    period: "SEP 2026 → NOW",
+    locale: "CODEDEVZA AI",
+    country: "→ CODEDEVZA.COM",
+    role: "Software Engineer",
+    company: "Codedevza AI",
+    field: "AI · SaaS",
+    bullets: [
+      "Building and shipping AI-powered SaaS products end to end.",
+    ],
+    stack: [] as string[],
+  },
+  {
     period: "MAR 2026 → NOW",
     locale: "REMOTE",
     country: "→ IRELAND",
@@ -58,7 +69,6 @@ const experiences = [
     stack: ["Kubernetes", "Jenkins", "Azure CLI", "VMSS", "NodeJS", "Spring", "Next.js"],
   },
   {
-    align: "right",
     period: "MAY → AUG 2025",
     locale: "REMOTE",
     country: "→ DUBAI",
@@ -74,7 +84,6 @@ const experiences = [
     stack: ["LiveKit", "Redis", "RAG", "Twilio", "Kubernetes", "Python"],
   },
   {
-    align: "left",
     period: "JUL 2024 → MAR 2025",
     locale: "REMOTE",
     country: "→ KARACHI",
@@ -89,7 +98,6 @@ const experiences = [
     stack: ["Next.js", "Express", "Puppeteer", "MongoDB", "AWS EC2", "Flutter"],
   },
   {
-    align: "right",
     period: "SEP 2023 → SEP 2027",
     locale: "ON-CAMPUS",
     country: "→ PAKISTAN",
@@ -107,28 +115,13 @@ const experiences = [
 
 const cases = [
   {
-    glyph: "VERTEX AI\nSALES",
-    num: "CS / 001",
-    title: ["Collinear Sales", "Platform"],
-    desc: "An AI-powered tool for sales automation and lead research with intelligent recommendations — feed it your leads, get back who they are, what they care about, and what to send next. Built on Vertex AI, deployed on Google Cloud Run with Firestore for state and Next.js on top.",
-    stack: ["Vertex AI", "Cloud Run", "Next.js", "Firestore"],
-    status: "May 2026 → Now",
-  },
-  {
     glyph: "REGISTRATION\nPAYMENTS",
-    num: "CS / 002",
+    num: "CS / 001",
     title: ["NUST Olympiad", "Platform"],
     desc: "An interactive registration platform with 3,000+ active registrations and integrated payments. Implemented caching for performance optimization, AI-powered passport photo validation, and automated invoice generation.",
     stack: ["Next.js", "Payments", "Caching", "AI Validation"],
     status: "Dec 2025 → Feb 2026",
-  },
-  {
-    glyph: "FOOD\nDELIVERY",
-    num: "CS / 003",
-    title: ["Meal", "Wheel"],
-    desc: "A food delivery platform serving the H-12 and H-13 areas. Processed 20+ orders daily and generated 150,000+ PKR in monthly revenue.",
-    stack: ["Next.js", "Delivery", "Payments"],
-    status: "Oct 2025 → Nov 2025",
+    url: "https://olympiad.nust.edu.pk",
   },
 ];
 
@@ -309,9 +302,9 @@ export default function Home() {
         <div className="exp-flow" id="expFlow">
           <div className="exp-spine-live" />
           <div className="exp-cards relative z-[2] flex flex-col gap-[60px] max-[880px]:gap-10">
-            {experiences.map((item) => (
+            {experiences.map((item, index) => (
               <div
-                className={`exp-card ${item.align} w-[calc(50%-50px)] border border-[var(--line)] bg-[var(--ink-2)] px-[30px] py-7 transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent)] max-[880px]:w-[calc(100%-60px)] max-[880px]:self-end max-[880px]:px-[22px] max-[880px]:py-6`}
+                className={`exp-card ${index % 2 === 0 ? "left" : "right"} w-[calc(50%-50px)] border border-[var(--line)] bg-[var(--ink-2)] px-[30px] py-7 transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent)] max-[880px]:w-[calc(100%-60px)] max-[880px]:self-end max-[880px]:px-[22px] max-[880px]:py-6`}
                 data-link
                 key={item.role}
               >
@@ -342,16 +335,18 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <div className="exp-stack flex flex-wrap gap-1.5 border-t border-[var(--line)] pt-[18px]">
-                  {item.stack.map((tech) => (
-                    <span
-                      className="border border-[var(--line)] px-2.5 py-1 [font-family:var(--mono)] text-[10.5px] tracking-[0.04em] text-[var(--muted)]"
-                      key={tech}
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                {item.stack.length > 0 ? (
+                  <div className="exp-stack flex flex-wrap gap-1.5 border-t border-[var(--line)] pt-[18px]">
+                    {item.stack.map((tech) => (
+                      <span
+                        className="border border-[var(--line)] px-2.5 py-1 [font-family:var(--mono)] text-[10.5px] tracking-[0.04em] text-[var(--muted)]"
+                        key={tech}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             ))}
           </div>

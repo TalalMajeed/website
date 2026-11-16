@@ -9,6 +9,7 @@ type WorkCase = {
   desc: string;
   stack: string[];
   status: string;
+  url?: string;
 };
 
 type Wire = {
@@ -214,39 +215,50 @@ export function WorkCarousel({ cases }: { cases: WorkCase[] }) {
                   </span>
                 ))}
               </div>
-              <div className="case-arrow [font-family:var(--display)] text-[28px] text-[var(--accent)] transition-transform duration-300">
-                ↗
-              </div>
+              {item.url ? (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`Open ${item.title.join(" ")}`}
+                  className="case-arrow [font-family:var(--display)] text-[28px] text-[var(--accent)] transition-transform duration-300"
+                  data-link
+                >
+                  ↗
+                </a>
+              ) : null}
             </div>
           </article>
         ))}
       </div>
 
-      <div className="work-controls mt-8 flex items-center gap-3">
-        <button
-          type="button"
-          className="work-arrow flex h-11 w-11 items-center justify-center border border-[var(--line)] text-[var(--text)] transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-default disabled:opacity-30 disabled:hover:border-[var(--line)] disabled:hover:text-[var(--text)]"
-          onClick={() => scrollByCard(-1)}
-          disabled={!canPrev}
-          data-link
-          aria-label="Previous case study"
-        >
-          <span aria-hidden="true">←</span>
-        </button>
-        <button
-          type="button"
-          className="work-arrow flex h-11 w-11 items-center justify-center border border-[var(--line)] text-[var(--text)] transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-default disabled:opacity-30 disabled:hover:border-[var(--line)] disabled:hover:text-[var(--text)]"
-          onClick={() => scrollByCard(1)}
-          disabled={!canNext}
-          data-link
-          aria-label="Next case study"
-        >
-          <span aria-hidden="true">→</span>
-        </button>
-        <span className="work-hint ml-2 [font-family:var(--mono)] text-[11px] tracking-[0.08em] text-[var(--muted-2)]">
-          drag · hover to trace
-        </span>
-      </div>
+      {cases.length > 1 ? (
+        <div className="work-controls mt-8 flex items-center gap-3">
+          <button
+            type="button"
+            className="work-arrow flex h-11 w-11 items-center justify-center border border-[var(--line)] text-[var(--text)] transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-default disabled:opacity-30 disabled:hover:border-[var(--line)] disabled:hover:text-[var(--text)]"
+            onClick={() => scrollByCard(-1)}
+            disabled={!canPrev}
+            data-link
+            aria-label="Previous case study"
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+          <button
+            type="button"
+            className="work-arrow flex h-11 w-11 items-center justify-center border border-[var(--line)] text-[var(--text)] transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-default disabled:opacity-30 disabled:hover:border-[var(--line)] disabled:hover:text-[var(--text)]"
+            onClick={() => scrollByCard(1)}
+            disabled={!canNext}
+            data-link
+            aria-label="Next case study"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+          <span className="work-hint ml-2 [font-family:var(--mono)] text-[11px] tracking-[0.08em] text-[var(--muted-2)]">
+            drag · hover to trace
+          </span>
+        </div>
+      ) : null}
     </div>
   );
 }

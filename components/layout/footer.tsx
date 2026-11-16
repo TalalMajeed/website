@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Newsletter } from "@/components/ui/newsletter";
 
 /**
  * A self-contained pixel runner. The canvas is an absolute overlay covering the
@@ -273,7 +272,7 @@ export function Footer() {
     <div className="footer-wrap mt-10 border-t border-[var(--line)] bg-[var(--ink-2)]">
       <footer className="footer relative mx-auto max-w-[var(--maxw)] px-[var(--gutter)] pb-[30px] pt-20 max-[540px]:pb-6 max-[540px]:pt-[60px]">
         <PixelRunner lineRef={lineRef} />
-        <div className="footer-grid mb-[70px] grid grid-cols-[1.6fr_1fr_1fr_1.6fr] gap-[60px] max-[980px]:grid-cols-2 max-[980px]:gap-[50px] max-[540px]:grid-cols-1 max-[540px]:gap-10">
+        <div className="footer-grid mb-[70px] grid grid-cols-[1.6fr_1fr_1fr] gap-[60px] max-[980px]:grid-cols-2 max-[980px]:gap-[50px] max-[540px]:grid-cols-1 max-[540px]:gap-10">
           <div className="footer-brand">
             <span className="brand-large mb-5 block [font-family:var(--display)] text-[32px] font-semibold tracking-[-0.03em]">
               Talal <span className="accent">Majeed</span>
@@ -318,8 +317,6 @@ export function Footer() {
               </a>
             ))}
           </div>
-
-          <Newsletter />
         </div>
 
         <div

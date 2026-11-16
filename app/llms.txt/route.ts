@@ -11,6 +11,7 @@ Talal Majeed is a software engineer from Pakistan working in DevOps, cloud infra
 
 ## Experience
 
+- Software Engineer, Codedevza AI (https://codedevza.com/), September 2026 to present. Builds AI-powered SaaS products.
 - Software & DevOps Engineer, Data Pulse Technologies (Ireland, remote), March 2026 to present. Runs the production Azure Kubernetes cluster for banking software; cut PBT Gateway costs by 30%; built logging and monitoring with Grafana, Loki, Promtail and Prometheus; Jenkins CI/CD on Kubernetes.
 - AI & Backend Engineer, Qureos LLC (Dubai, remote), May to August 2025. Built IRIS, a voice AI assistant used by 200,000+ job seekers, with a custom speech-to-text, LLM and text-to-speech pipeline on LiveKit, Redis caching, Twilio phone calls and a RAG layer over hiring data.
 - Full Stack Engineer, Objectual Systems Ltd (Karachi, remote), July 2024 to March 2025. Web and mobile products including SpotIt, a merchandising app with barcode shelf scanning on Google Play.
@@ -18,8 +19,6 @@ Talal Majeed is a software engineer from Pakistan working in DevOps, cloud infra
 ## Projects
 
 - NUST Olympiad Platform (Dec 2025 to Feb 2026): registration and payments for 3,000+ participants, AI passport-photo validation, automated invoices. https://olympiad.nust.edu.pk
-- Collinear Sales Platform (May 2026 onwards): AI sales automation and lead research on Vertex AI, Cloud Run, Next.js and Firestore.
-- MealWheel (Oct to Nov 2025): food delivery for H-12 and H-13 Islamabad, 20+ orders a day.
 
 ## Skills
 

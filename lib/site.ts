@@ -2,7 +2,7 @@
 // The apex domain redirects to www, so every canonical URL uses www.
 export const SITE_URL = "https://www.talalmajeed.com";
 export const SITE_NAME = "Talal Majeed";
-export const SITE_ROLE = "Software Developer";
+export const SITE_ROLE = "Software Engineer";
 export const SITE_TITLE = `${SITE_NAME} — ${SITE_ROLE}`;
 export const SITE_DESCRIPTION =
   "Software & AI engineer working across cloud infrastructure, intelligent agents, and full-stack platforms. Currently shipping production Kubernetes for a banking platform.";
@@ -63,13 +63,20 @@ export function structuredData() {
         url: SITE_URL,
         image: `${SITE_URL}/opengraph-image`,
         email: `mailto:${EMAIL}`,
-        jobTitle: "Software & DevOps Engineer",
+        jobTitle: "Software Engineer",
         description: SITE_DESCRIPTION,
-        worksFor: {
-          "@type": "Organization",
-          name: "Data Pulse Technologies",
-          address: { "@type": "PostalAddress", addressCountry: "IE" },
-        },
+        worksFor: [
+          {
+            "@type": "Organization",
+            name: "Codedevza AI",
+            url: "https://codedevza.com/",
+          },
+          {
+            "@type": "Organization",
+            name: "Data Pulse Technologies",
+            address: { "@type": "PostalAddress", addressCountry: "IE" },
+          },
+        ],
         alumniOf: {
           "@type": "CollegeOrUniversity",
           name: "National University of Sciences and Technology (NUST)",

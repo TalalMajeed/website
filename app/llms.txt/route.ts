@@ -13,7 +13,7 @@ Talal Majeed is a software engineer from Pakistan working in DevOps, cloud infra
 
 - Software Engineer, Codedevza AI (https://codedevza.com/), September 2026 to present. Works on Wastify AI (https://wastify.co.uk/), a waste-management platform: reworked the UI, built analytics, in-app support and user manuals, and sped the system up with query optimization.
 - Software & DevOps Engineer, Data Pulse Technologies (Ireland, remote), March to August 2026. Ran the production Azure Kubernetes cluster for banking software; cut PBT Gateway costs by 30%; built logging and monitoring with Grafana, Loki, Promtail and Prometheus; Jenkins CI/CD on Kubernetes.
-- AI & Backend Engineer, Qureos LLC (Dubai, remote), May to August 2025. Built IRIS, a voice AI assistant used by 200,000+ job seekers, with a custom speech-to-text, LLM and text-to-speech pipeline on LiveKit, Redis caching, Twilio phone calls and a RAG layer over hiring data.
+- AI & Backend Engineer, Qureos LLC (Dubai, remote), May to August 2025. Built IRIS, a voice AI assistant serving live users looking for jobs, with a custom speech-to-text, LLM and text-to-speech pipeline on LiveKit, Redis caching, Twilio phone calls and a RAG layer over hiring data.
 - Full Stack Engineer, Objectual Systems Ltd (Karachi, remote), July 2024 to March 2025. Web and mobile products including SpotIt, a merchandising app with barcode shelf scanning on Google Play.
 
 ## Projects

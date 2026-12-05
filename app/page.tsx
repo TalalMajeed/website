@@ -112,7 +112,7 @@ const experiences = [
     country: "→ PAKISTAN",
     role: "B.S. Computer Science",
     company: "NUST Islamabad",
-    field: "CGPA 3.35 / 4",
+    field: "CGPA 3.36 / 4",
     bullets: [
       "Coursework across ML, deep learning, big data, computer vision, advanced DS&A.",
       "Mentor at Edunautics — coaching students on problem-solving fundamentals.",

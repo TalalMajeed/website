@@ -5,17 +5,45 @@ export const SITE_NAME = "Talal Majeed";
 export const SITE_ROLE = "Software Engineer";
 export const SITE_TITLE = `${SITE_NAME} — ${SITE_ROLE}`;
 export const SITE_DESCRIPTION =
-  "Software & AI engineer working across cloud infrastructure, intelligent agents, and full-stack platforms. Currently a Software Engineer at Codedevza AI, building Wastify AI.";
+  "Software engineer and Computer Science student at NUST, working toward efficient, reliable AI: computer vision, efficient AI and reliable AI. Currently a Software Engineer at Codedevza AI.";
 export const EMAIL = "m.talal.majeed@gmail.com";
 export const RESUME_PATH = "/Talal%20Majeed%20-%20Resume.pdf";
 
 export const PROFILES = {
   github: "https://github.com/TalalMajeed",
   linkedin: "https://www.linkedin.com/in/talalmajeed/",
+  x: "https://x.com/TalalMajeed0",
   upwork: "https://www.upwork.com/freelancers/muhammadtalalm",
 };
 
+export const X_HANDLE = "@TalalMajeed0";
+
+// The long-term goal, in Talal's words. Shown on the home page and /research.
+export const VISION =
+  "Long term, I want to build an AI lab that does forward research on making AI more efficient, sustainable and reliable, especially in how much energy and compute it uses.";
+
+export const RESEARCH_AREAS = [
+  {
+    slug: "computer-vision",
+    title: "Computer Vision",
+    summary: "Models that see well in the real world, not only on benchmarks.",
+  },
+  {
+    slug: "efficient-ai",
+    title: "Efficient AI",
+    summary: "Getting the same capability from less compute, memory and energy.",
+  },
+  {
+    slug: "reliable-ai",
+    title: "Reliable AI",
+    summary: "Systems that know when they are wrong and fail in ways people can trust.",
+  },
+] as const;
+
 export const KNOWS_ABOUT = [
+  "Computer Vision",
+  "Efficient AI",
+  "Reliable AI",
   "Software Engineering",
   "DevOps",
   "Kubernetes",

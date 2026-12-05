@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 /**
@@ -249,20 +250,22 @@ function PixelRunner({
 }
 
 const navigateLinks = [
-  ["About", "#about"],
-  ["Skills", "#skills"],
-  ["Experience", "#experience"],
-  ["Selected Work", "#work"],
-  ["Activity", "#activity"],
-  ["Contact", "#contact"],
+  ["About", "/#about"],
+  ["Research", "/research"],
+  ["Experience", "/#experience"],
+  ["Projects", "/projects"],
+  ["Writing", "/writing"],
+  ["Contact", "/#contact"],
 ];
 
 const socialLinks = [
   ["GitHub", "https://github.com/TalalMajeed"],
   ["LinkedIn", "https://www.linkedin.com/in/talalmajeed/"],
+  ["X", "https://x.com/TalalMajeed0"],
   ["Upwork", "https://www.upwork.com/freelancers/muhammadtalalm"],
   ["Email", "mailto:m.talal.majeed@gmail.com"],
   ["Resume PDF", "/Talal%20Majeed%20-%20Resume.pdf"],
+  ["RSS", "/rss.xml"],
 ];
 
 export function Footer() {
@@ -278,8 +281,8 @@ export function Footer() {
               Talal <span className="accent">Majeed</span>
             </span>
             <p className="footer-tagline mb-7 max-w-80 text-sm leading-relaxed text-[var(--muted)]">
-              Software & AI engineer. Building thoughtful systems from Islamabad
-              - quietly, deliberately, on time.
+              Software engineer working toward efficient, reliable AI. Building
+              from Islamabad.
             </p>
           </div>
 
@@ -288,14 +291,14 @@ export function Footer() {
               Navigate
             </div>
             {navigateLinks.map(([label, href]) => (
-              <a
+              <Link
                 key={href}
                 href={href}
                 className="flex items-center gap-1.5 py-[7px] text-sm text-[var(--muted)] transition hover:translate-x-1 hover:text-[var(--accent)]"
                 data-link
               >
                 {label}
-              </a>
+              </Link>
             ))}
           </div>
 

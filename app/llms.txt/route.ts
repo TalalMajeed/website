@@ -1,4 +1,5 @@
-import { EMAIL, PROFILES, RESUME_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { FEATURED_PROJECTS } from "@/lib/projects";
+import { EMAIL, PROFILES, RESEARCH_AREAS, RESUME_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_URL, VISION } from "@/lib/site";
 
 // llms.txt: a plain summary that AI answer engines can quote without parsing the page.
 export const dynamic = "force-static";
@@ -9,6 +10,13 @@ const body = `# ${SITE_NAME}
 
 Talal Majeed is a software engineer from Pakistan working in DevOps, cloud infrastructure and applied AI, and a Computer Science student at NUST Islamabad (class of 2027).
 
+## Research and vision
+
+${VISION}
+
+Focus areas:
+${RESEARCH_AREAS.map((area) => `- ${area.title}: ${area.summary}`).join("\n")}
+
 ## Experience
 
 - Software Engineer, Codedevza AI (United Kingdom, remote, part-time; https://codedevza.com/), September 2026 to present. Works on Wastify AI (https://wastify.co.uk/), a waste-management platform: reworked the UI, built analytics, in-app support and user manuals, and sped the system up with query optimization.
@@ -18,7 +26,9 @@ Talal Majeed is a software engineer from Pakistan working in DevOps, cloud infra
 
 ## Projects
 
-- NUST Olympiad Platform (Dec 2025 to Feb 2026): registration and payments for 3,000+ participants, AI passport-photo validation, automated invoices. https://olympiad.nust.edu.pk
+${FEATURED_PROJECTS.map((project) => `- ${project.name} (${project.year}): ${project.summary}${project.live ? ` ${project.live}` : project.repo ? ` ${project.repo}` : ""}`).join("\n")}
+
+Full list: ${SITE_URL}/projects
 
 ## Skills
 
@@ -30,6 +40,10 @@ Python, TypeScript, C/C++, Java, SQL; Kubernetes, Docker, Azure, AWS, Google Clo
 - Resume (PDF): ${SITE_URL}${RESUME_PATH}
 - GitHub: ${PROFILES.github}
 - LinkedIn: ${PROFILES.linkedin}
+- X: ${PROFILES.x}
+- Research: ${SITE_URL}/research
+- Projects: ${SITE_URL}/projects
+- Writing: ${SITE_URL}/writing (RSS: ${SITE_URL}/rss.xml)
 - Upwork: ${PROFILES.upwork}
 - Email: ${EMAIL}
 `;

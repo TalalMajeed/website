@@ -1,9 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { ContactNetwork } from "@/components/ui/network";
+import Link from "next/link";
 import { WorkCarousel } from "@/components/ui/carousel";
+import { PostList } from "@/components/ui/post-list";
+import { getPosts } from "@/lib/posts";
+import { FEATURED_PROJECTS } from "@/lib/projects";
 import { ContributionGraph } from "@/components/ui/contributions";
 import { getContributions } from "@/lib/github";
-import { PROFILES, SITE_ROLE } from "@/lib/site";
+import { eyebrowClass, sectionBase, sectionTitleClass } from "@/components/ui/section";
+import { EMAIL, PROFILES, RESEARCH_AREAS, SITE_ROLE, VISION } from "@/lib/site";
 
 const skillRows = [
   [
@@ -117,27 +122,22 @@ const experiences = [
   },
 ];
 
-const cases = [
-  {
-    glyph: "REGISTRATION\nPAYMENTS",
-    num: "CS / 001",
-    title: ["NUST Olympiad", "Platform"],
-    desc: "An interactive registration platform with 3,000+ active registrations and integrated payments. Implemented caching for performance optimization, AI-powered passport photo validation, and automated invoice generation.",
-    stack: ["Next.js", "Payments", "Caching", "AI Validation"],
-    status: "Dec 2025 → Feb 2026",
-    url: "https://olympiad.nust.edu.pk",
-  },
-];
-
-const sectionBase =
-  "relative mx-auto max-w-[var(--maxw)] px-[var(--gutter)] py-[clamp(80px,12vh,140px)]";
-const eyebrowClass =
-  "eyebrow reveal mb-6 flex items-center gap-3 [font-family:var(--mono)] text-[13px] uppercase tracking-[0.15em] text-[var(--muted)]";
-const sectionTitleClass =
-  "section-title reveal mb-[60px] [font-family:var(--display)] text-[clamp(40px,6.4vw,84px)] font-medium leading-none tracking-[-0.04em]";
+// Carousel cards come from the featured projects in lib/projects.ts.
+const cases = FEATURED_PROJECTS.map((project, index) => {
+  const words = project.name.split(" ");
+  return {
+    glyph: project.tags.slice(0, 2).join("\n").toUpperCase(),
+    num: `CS / ${String(index + 1).padStart(3, "0")}`,
+    title: [words.slice(0, -1).join(" ") || words[0], words.length > 1 ? words[words.length - 1] : ""],
+    desc: project.summary,
+    stack: project.tags,
+    status: String(project.year),
+    url: project.live ?? project.repo,
+  };
+});
 
 export default async function Home() {
-  const contributions = await getContributions();
+  const [contributions, posts] = await Promise.all([getContributions(), getPosts()]);
 
   return (
     <>
@@ -165,22 +165,21 @@ export default async function Home() {
         </h1>
 
         <p className="hero-sub mx-auto mb-10 max-w-[900px] text-[clamp(15px,1.35vw,18px)] leading-[1.5] text-[var(--muted)] [&_strong]:font-medium [&_strong]:text-[var(--text)]">
-          Software & AI engineer working across <strong>cloud infrastructure</strong>,{" "}
-          <strong>intelligent agents</strong>, and{" "}
-          <strong>full-stack platforms</strong>. Currently building Wastify AI at
-          Codedevza AI, and exploring how language models change the shape of
-          software.
+          Working toward AI that is <strong>efficient</strong>,{" "}
+          <strong>sustainable</strong> and <strong>reliable</strong>. I research
+          computer vision, efficient AI and reliable AI, and ship production
+          software as an engineer at Codedevza AI.
         </p>
 
         <div className="hero-actions flex flex-wrap justify-center gap-4">
-          <Button href="#work" variant="primary" className="w-[240px] justify-center max-[520px]:w-full">
-            See my work{" "}
+          <Button href="/research" variant="primary" className="w-[240px] justify-center max-[520px]:w-full">
+            See my research{" "}
             <span className="arrow transition-transform duration-300 group-hover:translate-x-1">
               -&gt;
             </span>
           </Button>
-          <Button href="#contact" variant="ghost" className="w-[240px] justify-center max-[520px]:w-full">
-            Reach out
+          <Button href="/projects" variant="ghost" className="w-[240px] justify-center max-[520px]:w-full">
+            See my projects
           </Button>
         </div>
 
@@ -267,10 +266,39 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className={sectionBase} id="research">
+        <div className={eyebrowClass}>
+          <span>02 - Research</span>
+        </div>
+        <h2 className={sectionTitleClass}>
+          Efficient, <span className="accent">reliable AI.</span>
+        </h2>
+        <p className="reveal mb-12 max-w-[760px] text-[clamp(16px,1.5vw,20px)] leading-[1.6] text-[var(--muted)]">{VISION}</p>
+        <div className="grid gap-5 md:grid-cols-3">
+          {RESEARCH_AREAS.map((area, index) => (
+            <Link
+              key={area.slug}
+              href={`/research#${area.slug}`}
+              className={`reveal delay-${index + 1} group flex min-h-[220px] flex-col justify-between border border-[var(--line)] bg-[var(--ink-2)] p-8 transition-colors duration-300 hover:border-[var(--accent)]`}
+              data-link
+            >
+              <span className="[font-family:var(--mono)] text-[11px] tracking-[0.1em] text-[var(--accent)]">0{index + 1}</span>
+              <span>
+                <span className="mb-2 block [font-family:var(--display)] text-[28px] font-medium tracking-[-0.03em]">{area.title}</span>
+                <span className="block text-[15px] leading-relaxed text-[var(--muted)]">{area.summary}</span>
+              </span>
+              <span className="mt-6 [font-family:var(--mono)] text-[12px] text-[var(--muted)] transition-colors group-hover:text-[var(--accent)]">
+                Read more →
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section id="skills" className="skills relative mx-auto max-w-full py-[clamp(80px,12vh,140px)]">
         <div className="skills-inner mx-auto max-w-[var(--maxw)] px-[var(--gutter)]">
           <div className={eyebrowClass}>
-            <span>02 - Stack</span>
+            <span>03 - Stack</span>
           </div>
           <h2 className={sectionTitleClass}>
             The tools I <span className="accent">reach for.</span>
@@ -299,7 +327,7 @@ export default async function Home() {
 
       <section className={sectionBase} id="experience">
         <div className={eyebrowClass}>
-          <span>03 - Experience</span>
+          <span>04 - Experience</span>
         </div>
         <h2 className={sectionTitleClass}>
           Where I&apos;ve <span className="accent">shipped.</span>
@@ -361,18 +389,44 @@ export default async function Home() {
 
       <section className={sectionBase} id="work">
         <div className={eyebrowClass}>
-          <span>04 - Case Studies</span>
+          <span>05 - Projects</span>
         </div>
         <h2 className={sectionTitleClass}>
           Some things I&apos;ve <span className="accent">built recently.</span>
         </h2>
 
         <WorkCarousel cases={cases} />
+        <Link
+          href="/projects"
+          className="reveal mt-10 inline-flex [font-family:var(--mono)] text-[13px] tracking-[0.04em] text-[var(--accent)] hover:underline"
+          data-link
+        >
+          All projects →
+        </Link>
+      </section>
+
+      <section className={sectionBase} id="writing">
+        <div className={eyebrowClass}>
+          <span>06 - Writing</span>
+        </div>
+        <h2 className={sectionTitleClass}>
+          Essays <span className="accent">and stories.</span>
+        </h2>
+        <PostList posts={posts.slice(0, 3)} />
+        {posts.length > 3 ? (
+          <Link
+            href="/writing"
+            className="reveal mt-10 inline-flex [font-family:var(--mono)] text-[13px] tracking-[0.04em] text-[var(--accent)] hover:underline"
+            data-link
+          >
+            All writing →
+          </Link>
+        ) : null}
       </section>
 
       <section id="activity" className={`${sectionBase} activity`}>
         <div className={eyebrowClass}>
-          <span>05 - Activity</span>
+          <span>07 - Activity</span>
         </div>
         <h2 className={sectionTitleClass}>
           A year of <span className="accent">commits.</span>
@@ -421,7 +475,7 @@ export default async function Home() {
         <div className="contact-layout grid items-center gap-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(420px,0.95fr)]">
           <div>
             <div className={eyebrowClass}>
-              <span>06 - Contact</span>
+              <span>08 - Contact</span>
             </div>
             <h1 className="contact-headline reveal mb-[50px] [font-family:var(--display)] text-[clamp(32px,5.2vw,72px)] font-medium leading-[0.98] tracking-[-0.04em]">
               Have something <br /><span className="accent">worth building?</span>
@@ -432,7 +486,7 @@ export default async function Home() {
             </h1>
 
             <a
-              href="mailto:m.talal.majeed@gmail.com"
+              href={`mailto:${EMAIL}`}
               className="contact-email reveal delay-1 mb-[60px] inline-flex items-center gap-3.5 border-b border-[var(--line)] pb-3 [font-family:var(--display)] text-[clamp(24px,3vw,40px)] font-medium tracking-[-0.02em] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               data-link
             >
@@ -457,6 +511,15 @@ export default async function Home() {
                 data-link
               >
                 LinkedIn
+              </a>
+              <a
+                href={PROFILES.x}
+                target="_blank"
+                rel="noopener"
+                className="flex items-center gap-2 pb-0.5 text-[var(--muted)] transition-colors hover:text-[var(--text)]"
+                data-link
+              >
+                X
               </a>
               <a
                 href="https://www.upwork.com/freelancers/muhammadtalalm"

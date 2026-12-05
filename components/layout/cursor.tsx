@@ -1,8 +1,12 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 export function Cursor() {
+  // Re-run on every route change so new pages get their reveal and hover hooks.
+  const pathname = usePathname();
+
   useEffect(() => {
     const prefersCoarse = window.matchMedia("(pointer: coarse)").matches;
     const dot = document.getElementById("cursorDot");
@@ -199,7 +203,7 @@ export function Cursor() {
       graphObserver.disconnect();
       commitObserver.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <>

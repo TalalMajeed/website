@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { EMAIL, PROFILES, RESUME_PATH } from "@/lib/site";
 
 type Node = {
   id: string;
@@ -16,11 +17,12 @@ type Edge = {
 };
 
 const links = [
-  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/talalmajeed/" },
-  { id: "github", label: "GitHub", href: "https://github.com/TalalMajeed" },
-  { id: "mail", label: "Mail", href: "mailto:m.talal.majeed@gmail.com" },
-  { id: "upwork", label: "Upwork", href: "https://www.upwork.com/freelancers/muhammadtalalm" },
-  { id: "resume", label: "Resume", href: "/Talal%20Majeed%20-%20Resume.pdf" },
+  { id: "linkedin", label: "LinkedIn", href: PROFILES.linkedin },
+  { id: "github", label: "GitHub", href: PROFILES.github },
+  { id: "x", label: "X", href: PROFILES.x },
+  { id: "mail", label: "Mail", href: `mailto:${EMAIL}` },
+  { id: "upwork", label: "Upwork", href: PROFILES.upwork },
+  { id: "resume", label: "Resume", href: RESUME_PATH },
 ];
 
 function randomBetween(min: number, max: number) {
@@ -88,6 +90,10 @@ function NetworkIcon({ id }: { id: string }) {
 
   if (id === "linkedin") {
     return <span aria-hidden="true">in</span>;
+  }
+
+  if (id === "x") {
+    return <span aria-hidden="true">X</span>;
   }
 
   return <span aria-hidden="true">up</span>;

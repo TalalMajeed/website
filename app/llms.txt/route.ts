@@ -8,7 +8,7 @@ const body = `# ${SITE_NAME}
 
 > ${SITE_DESCRIPTION}
 
-Talal Majeed is a software engineer from Pakistan working in DevOps, cloud infrastructure and applied AI, and a Computer Science student at NUST Islamabad (class of 2027).
+Talal Majeed is a software engineer from Pakistan focused on computer vision, efficient AI and reliable AI, and a Computer Science student at NUST Islamabad, graduating in September 2027.
 
 ## Research and vision
 

@@ -239,7 +239,7 @@ export default async function Home() {
               for Objectual Systems in Karachi.
             </p>
             <p className="reveal delay-2 text-base leading-[1.7] text-[var(--muted)] [&_strong]:font-medium [&_strong]:text-[var(--text)]">
-              Studying CS at <strong>NUST Islamabad</strong>, graduating 2027. I
+              Studying CS at <strong>NUST Islamabad</strong>, graduating September 2027. I
               mentor at Edunautics on the side and like the parts of engineering
               most people skip past—observability, cost shape, the geometry of a
               clean Jenkins pipeline.
